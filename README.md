@@ -41,7 +41,7 @@ Production is the Cloudflare Worker `py-portfolio` (static assets only), deploye
 | `memories/`, `about/`, `previews/`, `logos/` | Memory snapshots, About portrait and the two sketches pasted on it, screenshot previews for outside sites, brand logos. |
 | `logo.svg` | Header brand on every page: the crayon "PHILMAN" wordmark, traced to a white SVG with the grain kept. |
 | `work/pretzel.html`, `img/` | Pretzel 1.0 case study for Snack, built on the py design system in Snack's dark theme. |
-| `work/bandit-labs.pdf`, `previews/bandit-strip.webp` | Bandit Labs case study: the original PDF deck, linked straight from the Work list (opens in a new tab). The hover preview is every page joined side by side in one strip, panned left to right. Rebuild the strip with `tools/bandit-strip.sh <pdf>`. |
+| `work/bandit-labs.pdf`, `previews/bandit-strip.jpg` | Bandit Labs case study: the original PDF deck, linked straight from the Work list (opens in a new tab). The hover preview is every page joined side by side in one strip, panned left to right. Rebuild the strip with `tools/bandit-strip.sh <pdf>`. |
 | `Resume_2027_PhilmanYeung.pdf` | Resume, linked from About. |
 
 ## Editing `data.js`

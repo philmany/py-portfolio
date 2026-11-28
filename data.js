@@ -74,7 +74,7 @@ window.SITE_DATA = {
           status: "complete",
           href: "/work/bandit-labs.pdf",
           // the case study is the original PDF deck; hover pans across its pages left to right
-          preview: { type: "strip", src: "/previews/bandit-strip.webp", pages: 29 },
+          preview: { type: "strip", src: "/previews/bandit-strip.jpg", pages: 29 },
         },
       ],
     },

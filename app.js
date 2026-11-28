@@ -450,8 +450,8 @@
           // every page laid side by side, twice, so one continuous pan can loop without a jump
           var strip = el("div", { class: "strip" });
           strip.style.setProperty("--dur", ((pv.pages || 10) * 2.4) + "s");
-          strip.appendChild(el("img", { src: pv.src, alt: "", loading: "lazy", decoding: "async" }));
-          strip.appendChild(el("img", { src: pv.src, alt: "", loading: "lazy", decoding: "async" }));
+          // a very wide image: only fetched once the hover preview can actually show (see loadFrames)
+          [0, 1].forEach(function () { var im = el("img", { alt: "", decoding: "async" }); im.dataset.src = pv.src; strip.appendChild(im); });
           layer.appendChild(strip);
         } else if (pv.type === "image") {
           layer.appendChild(el("img", { class: "shot", src: pv.src, alt: "", loading: "lazy" }));
@@ -556,7 +556,7 @@
   var px = 0, py = 0, tx = 0, ty = 0, showing = false, praf = 0, cur = null;
 
   function loadFrames() {
-    $$("iframe[data-src]", peekIn).forEach(function (f) { if (!f.src) f.src = f.dataset.src; });
+    $$("iframe[data-src], img[data-src]", peekIn).forEach(function (f) { if (!f.src) f.src = f.dataset.src; });
   }
   if ("IntersectionObserver" in window) {
     var lio = new IntersectionObserver(function (es) {
