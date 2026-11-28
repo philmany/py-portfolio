@@ -405,7 +405,7 @@
       var ul = el("ul", { class: "rows" });
       g.items.forEach(function (it) {
         num++;
-        var done = it.status === "complete", ext = done && /^https?:/.test(it.href);
+        var done = it.status === "complete", ext = done && (/^https?:/.test(it.href) || /\.pdf$/i.test(it.href));
         var tags = el("span", { class: "tags" });
         (it.tags || []).forEach(function (t) { tags.appendChild(el("span", { text: t })); });
         var kids = [
@@ -446,6 +446,13 @@
           var f = el("iframe", { tabindex: "-1", "aria-hidden": "true", title: "Preview", name: "peek" });
           f.dataset.src = pv.src;
           layer.appendChild(f);
+        } else if (pv.type === "strip") {
+          // every page laid side by side, twice, so one continuous pan can loop without a jump
+          var strip = el("div", { class: "strip" });
+          strip.style.setProperty("--dur", ((pv.pages || 10) * 2.4) + "s");
+          strip.appendChild(el("img", { src: pv.src, alt: "", loading: "lazy", decoding: "async" }));
+          strip.appendChild(el("img", { src: pv.src, alt: "", loading: "lazy", decoding: "async" }));
+          layer.appendChild(strip);
         } else if (pv.type === "image") {
           layer.appendChild(el("img", { class: "shot", src: pv.src, alt: "", loading: "lazy" }));
           if (it.summary) layer.appendChild(el("p", { class: "cap", text: it.summary }));

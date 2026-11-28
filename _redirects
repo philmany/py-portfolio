@@ -1,3 +1,6 @@
 # Cloudflare Pages redirects. Pretzel moved to /work/pretzel.
 /pretzel        /work/pretzel  301
 /pretzel.html   /work/pretzel  301
+# Bandit Labs case study is now the original PDF deck.
+/work/bandit-labs       /work/bandit-labs.pdf  301
+/work/bandit-labs.html  /work/bandit-labs.pdf  301

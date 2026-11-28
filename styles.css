@@ -384,6 +384,12 @@ h2.sec em { font-style: italic; color: var(--accent-2); }
 .layer.on { opacity: 1; }
 .layer iframe { width: 1680px; height: 1050px; border: 0; transform: scale(0.25); transform-origin: 0 0; background: #fbfaf7; }
 .layer canvas { width: 100%; height: 100%; display: block; }
+/* PDF preview: all pages in one row, panned left to right in a single smooth, linear move */
+.layer .strip { position: absolute; top: 0; left: 0; height: 100%; display: flex; width: max-content; will-change: transform; }
+.layer .strip img { height: 100%; width: auto; display: block; flex: none; }
+.layer.on .strip { animation: strip-pan var(--dur, 60s) linear infinite; }
+@keyframes strip-pan { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .layer.on .strip { animation: none; } }
 .layer .shot { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
 /* chip over imagery */
 .layer .wip, .portrait-note {

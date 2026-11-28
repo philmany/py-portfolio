@@ -72,8 +72,9 @@ window.SITE_DATA = {
           title: "Bandit Labs Redesign",
           tags: ["Product Design", "Dashboard"],
           status: "complete",
-          href: "/work/bandit-labs",
-          preview: { type: "page", src: "/work/bandit-labs#preview" },
+          href: "/work/bandit-labs.pdf",
+          // the case study is the original PDF deck; hover pans across its pages left to right
+          preview: { type: "strip", src: "/previews/bandit-strip.webp", pages: 29 },
         },
       ],
     },
