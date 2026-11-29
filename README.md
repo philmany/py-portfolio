@@ -64,6 +64,7 @@ Each deploy is tagged `vMM.DD.YYYY` (a second deploy the same day adds `-2`, `-3
 
 | Version | Changes |
 | --- | --- |
+| v11.28.2026-3 | Brands banner: Armani removed (entry, link and logo file). |
 | v11.28.2026-2 | Bandit Labs: HTML case study page taken down; the Work entry now links to the original PDF hosted at `/work/bandit-labs.pdf` (old URL redirects). Hover preview pans across all PDF pages left to right as one continuous strip. |
 | v11.28.2026 | Bandit Labs case study added at `/work/bandit-labs`; Work list entry set to complete with a live page preview. |
 | v11.27.2026-2 | Analytics: owner opt-out. Visit any page with ?notrack=1 once per browser to stop PostHog tracking it (?notrack=0 turns it back on). |

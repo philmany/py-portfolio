@@ -177,7 +177,6 @@ window.SITE_DATA = {
       { name: "Microsoft", logo: "logos/microsoft.svg", url: "https://www.microsoft.com", height: 26 },
       { name: "L\u2019Or\u00e9al Paris", logo: "logos/loreal-paris.svg", url: "https://www.lorealparis.ca", height: 36 },
       { name: "Yves Saint Laurent", logo: "logos/ysl.svg", url: "https://www.yslbeauty.ca", height: 28 },
-      { name: "Armani", logo: "logos/armani.svg", url: "https://www.armani-beauty.ca", height: 26 },
       { name: "Lanc\u00f4me", logo: "logos/lancome.svg", url: "https://www.lancome.ca", height: 36 },
       { name: "Hatch", logo: "logos/hatch.svg", url: "https://hatch.jobs", height: 30 },
       { name: "nwPlus", logo: "logos/nwplus.svg", url: "https://nwplus.io/", height: 48 },
