@@ -64,7 +64,7 @@ Each deploy is tagged `vMM.DD.YYYY` (a second deploy the same day adds `-2`, `-3
 
 | Version | Changes |
 | --- | --- |
-| v11.29.2026 | Brands banner: Maybelline New York added (name wordmark for now, logo file to follow). |
+| v11.29.2026 | Brands banner: Maybelline New York added with a white SVG logo. |
 | v11.28.2026-3 | Brands banner: Armani removed (entry, link and logo file). |
 | v11.28.2026-2 | Bandit Labs: HTML case study page taken down; the Work entry now links to the original PDF hosted at `/work/bandit-labs.pdf` (old URL redirects). Hover preview pans across all PDF pages left to right as one continuous strip. |
 | v11.28.2026 | Bandit Labs case study added at `/work/bandit-labs`; Work list entry set to complete with a live page preview. |
