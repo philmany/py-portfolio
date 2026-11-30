@@ -76,6 +76,14 @@ window.SITE_DATA = {
           // the case study is the original PDF deck; hover pans across its pages left to right
           preview: { type: "strip", src: "/previews/bandit-strip.jpg", pages: 29 },
         },
+        {
+          id: "nwhacks", slug: "nwhacks",
+          title: "nwHacks Brand Identity",
+          tags: ["Brand Identity", "Product Design"],
+          status: "placeholder",
+          summary: "",
+          preview: { type: "art", colors: ["#2bd18f", "#2b6cd6"] },
+        },
       ],
     },
   ],
@@ -116,14 +124,6 @@ window.SITE_DATA = {
           summary: "Helping people see themselves in a new light.",
           // a live view of the page itself, like Pretzel, so it always matches the latest version
           preview: { type: "page", src: "/photography#preview" },
-        },
-        {
-          id: "nwhacks", slug: "nwhacks",
-          title: "nwHacks Brand Identity",
-          tags: ["Brand Identity", "Product Design"],
-          status: "placeholder",
-          summary: "",
-          preview: { type: "art", colors: ["#2bd18f", "#2b6cd6"] },
         },
       ],
     },
