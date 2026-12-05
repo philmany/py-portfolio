@@ -465,7 +465,9 @@
         peekIn.appendChild(layer);
         layers[it.id] = layer;
 
-        link.addEventListener("pointerenter", function (e) { showPeek(it.id, e.clientX, e.clientY); });
+        link.addEventListener("pointerenter", function (e) { hoverIntent(link, it.id, e); });
+        link.addEventListener("pointermove", function (e) { hoverIntent(link, it.id, e); });
+        link.addEventListener("pointerleave", function () { if (pendLink === link) cancelPend(); if (hovLink === link) setHov(null); });
         link.addEventListener("focus", function () {
           var r = link.getBoundingClientRect();
           showPeek(it.id, r.left + r.width * 0.42, r.top + r.height / 2, true);
@@ -476,8 +478,33 @@
       container.appendChild(group);
     });
     container.addEventListener("pointermove", function (e) { if (showing) setTarget(e.clientX, e.clientY); });
-    container.addEventListener("pointerleave", hidePeek);
+    container.addEventListener("pointerleave", coolHov);
   }
+
+  /* Hover intent: a row's hover state (title slide, underline, dimming, preview) waits until a real
+     mouse has rested on it for HOVER_DELAY. Scrolling never counts: a scroll cancels everything, and
+     only actual mouse movement (not content sliding under a still cursor) arms the timer again.
+     Once a preview is open, moving to another row switches instantly until the pointer leaves the list.
+     Keyboard focus stays immediate. */
+  var HOVER_DELAY = 400, hovT = 0, pendLink = null, hovLink = null, warm = false, hx = 0, hy = 0;
+  function setHov(link) {
+    if (hovLink === link) return;
+    if (hovLink) { hovLink.classList.remove("hov"); hovLink.parentNode.classList.remove("hov"); hovLink.closest(".rows").classList.remove("has-hov"); }
+    hovLink = link;
+    if (link) { link.classList.add("hov"); link.parentNode.classList.add("hov"); link.closest(".rows").classList.add("has-hov"); }
+  }
+  function cancelPend() { clearTimeout(hovT); hovT = 0; pendLink = null; }
+  function coolHov() { cancelPend(); warm = false; setHov(null); hidePeek(); }
+  function hoverIntent(link, id, e) {
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    hx = e.clientX; hy = e.clientY;
+    if (warm) { if (hovLink !== link) { setHov(link); showPeek(id, hx, hy); } return; }
+    if (!(e.movementX || e.movementY)) return;      // the page scrolled under a still cursor: not a hover
+    if (pendLink === link) return;                  // already waiting on this row
+    cancelPend(); pendLink = link;
+    hovT = setTimeout(function () { hovT = 0; pendLink = null; warm = true; setHov(link); showPeek(id, hx, hy); }, HOVER_DELAY);
+  }
+  window.addEventListener("scroll", function () { if (hovT || warm || hovLink || showing) coolHov(); }, { passive: true });
   buildList(D.work, list, "Case study in progress");
   var playList = $("#play-list");
   if (playList && D.play) { num = 0; buildList(D.play, playList, "Coming soon"); }
@@ -599,7 +626,7 @@
   function hidePeek() {
     showing = false; peek.classList.remove("on"); post(cur, false); cur = null;
   }
-  window.addEventListener("scroll", function () { if (showing && !document.querySelector(".work-list:hover")) hidePeek(); }, { passive: true });
+
 
   /* ripple page transition */
   function goTo(e) {
@@ -773,5 +800,5 @@
     if (cue) cue.addEventListener("click", function () { clearTimeout(waitT); stopFish(); setTimeout(function () { play(); }, 1000); });
   })();
   /* Escape dismisses hover content without moving the pointer (WCAG 1.4.13) */
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { hidePeek(); tipOff(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { coolHov(); tipOff(); } });
 })();

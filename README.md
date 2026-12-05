@@ -31,7 +31,7 @@ Production is the Cloudflare Worker `py-portfolio` (static assets only), deploye
 | `styles.css` | Look and layout, built only from tokens. |
 | `motion.js` | Site-wide Pause motion: any `[data-motion-toggle]` button toggles `html.motion-paused` (remembered across pages); scripts read `Motion.paused()`. |
 | `fonts/` | Self-hosted WOFF2: ZT Nature (body) and PP Museum (headings). |
-| `app.js`, `about.js` | Build each page from `data.js`: work list, hover previews, Play list, reveals. `app.js` also runs the demo fish that swims up to Microsoft Advertising to show the hover preview (on "View my Work", or after 1s in view with no hover). |
+| `app.js`, `about.js` | Build each page from `data.js`: work list, hover previews, Play list, reveals. Row hover (slide, underline, dimming, preview) waits for 0.4s of real mouse rest (`HOVER_DELAY`), so scrolling past the list never triggers it; keyboard focus is instant. `app.js` also runs the demo fish that swims up to Microsoft Advertising to show the hover preview (on "View my Work", or after 1s in view with no hover). |
 | `water.js` | The hero lake: 2.5D halftone dots printed as a two-ink riso (teal + orange) with moiré line screens, plus each memory as a patch of lit dots in the same grid. Hover calms the lake; click reveals the outline and photo. Tempo, calm, dot opacity and density are constants at the top; palette in `STOPS`. |
 | `flow.js` | Page transition: a click goes straight to the next page, which loads under the riso water; an opening spreads from where you clicked and reveals it. Also prefetches pages on hover. |
 | `rolodex.js` | Flipping text in the hero tagline and closing heading. |
