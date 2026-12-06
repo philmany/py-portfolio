@@ -31,14 +31,14 @@ Production is the Cloudflare Worker `py-portfolio` (static assets only), deploye
 | `styles.css` | Look and layout, built only from tokens. |
 | `motion.js` | Site-wide Pause motion: any `[data-motion-toggle]` button toggles `html.motion-paused` (remembered across pages); scripts read `Motion.paused()`. |
 | `fonts/` | Self-hosted WOFF2: ZT Nature (body) and PP Museum (headings). |
-| `app.js`, `about.js` | Build each page from `data.js`: work list, hover previews, Play list, reveals. Row hover (slide, underline, dimming, preview) waits for 0.4s of real mouse rest (`HOVER_DELAY`), so scrolling past the list never triggers it; keyboard focus is instant. `app.js` also runs the demo fish that swims up to Microsoft Advertising to show the hover preview (on "View my Work", or after 1s in view with no hover). |
-| `water.js` | The hero lake: 2.5D halftone dots printed as a two-ink riso (teal + orange) with moiré line screens, plus each memory as a patch of lit dots in the same grid. Hover calms the lake; click reveals the outline and photo. Tempo, calm, dot opacity and density are constants at the top; palette in `STOPS`. |
+| `app.js`, `about.js` | Build each page from `data.js`: work list, hover previews, Play list, reveals. Row hover (slide, underline, dimming, preview) waits for 0.3s of real mouse rest (`HOVER_DELAY`), so scrolling past the list never triggers it; keyboard focus is instant. `app.js` also runs the demo fish that swims up to Microsoft Advertising to show the hover preview (on "View my Work", or after 1s in view with no hover). |
+| `water.js` | The hero lake: 2.5D halftone dots printed as a two-ink riso (teal + amber) with moiré line screens, plus each memory as a patch of lit dots in the same grid. Hover calms the lake; click reveals the outline and photo. Tempo, calm, dot opacity and density are constants at the top; palette in `STOPS`. |
 | `flow.js` | Page transition: a click goes straight to the next page, which loads under the riso water; an opening spreads from where you clicked and reveals it. Also prefetches pages on hover. |
 | `rolodex.js` | Flipping text in the hero tagline and closing heading. |
 | `shapes.js` | Water outlines (Natural Earth / GSHHG data or traced from maps; not to scale). They shape each lit dot patch and are drawn as outlines once a memory is opened. |
 | `heron.js` | Dot-drawn fish and heron in About: hover the fish and the heron swoops. |
 | `sound.js` | Generated wave sound, starts muted. |
-| `memories/`, `about/`, `previews/`, `logos/` | Memory snapshots, About portrait and the two sketches pasted on it, screenshot previews for outside sites, brand logos. |
+| `memories/`, `about/`, `previews/`, `logos/` | Memory snapshots, About portrait and the two sketches pasted on it, screenshot previews for outside sites, brand logos. `reels/` holds the hover highlight reels: 3 to 6 section stills per piece (840px WebP), cross-faded at 1.1s each; the card never scrolls. |
 | `logo.svg` | Header brand on every page: the crayon "PHILMAN" wordmark, traced to a white SVG with the grain kept. |
 | `work/pretzel.html`, `img/` | Pretzel 1.0 case study for Snack, built on the py design system in Snack's dark theme. |
 | `work/bandit-labs.pdf`, `previews/bandit-strip.jpg` | Bandit Labs case study: the original PDF deck, linked straight from the Work list (opens in a new tab). The hover preview is every page joined side by side in one strip, panned left to right. Rebuild the strip with `tools/bandit-strip.sh <pdf>`. |
@@ -48,7 +48,7 @@ Production is the Cloudflare Worker `py-portfolio` (static assets only), deploye
 
 - **Booking** (`person.bookingUrl`): the hero's Let’s Build Together button (Calendly, new tab). Remove the field to hide the button.
 - **Rolodex text** (`person.tagline`, `introduction`): `{A|B|C}` flips through options, `{word}` accents, `{year}` is the current year. Speed is set by `taglineSpeed` / `introductionSpeed` (ms).
-- **Work and Play**: `work[].items`, `play[].items`. Outside sites use `href` plus `preview: { type: "image", src: "previews/..." }`.
+- **Work and Play**: `work[].items`, `play[].items`. Previews: `preview: { type: "reel", shots: ["/reels/<id>-1.webp", ...] }` (3 to 6 stills, one per notable section; add `fit: "contain"` for 16:9 slides). `image`, `strip` and `page` types still work.
 - **New photos**: export without metadata isn't enough on its own; re-encode to `photos/pNN-sm.webp` (900px long edge) and `-lg.webp` (2000px) from raw pixels, then add a `<li>` to `photography.html`.
 - **New case study**: build `work/<slug>.html` like Pretzel (root-relative paths), then set `status: "complete"`, `href: "/work/<slug>"`, `preview: { type: "page", src: "/work/<slug>#preview" }`, and add it to `sitemap.xml`.
 - **Brands**: `brands.items`. Drop an SVG or transparent PNG in `logos/`; it is recoloured white automatically.
@@ -64,6 +64,8 @@ Each deploy is tagged `vMM.DD.YYYY` (a second deploy the same day adds `-2`, `-3
 
 | Version | Changes |
 | --- | --- |
+| v12.05.2026 | Accents: electric teal `#17e4ff` and amber `#ffaa00` (was `#5fd3c4` / `#ff8a3d`), carried into the riso water, fish, favicon, page transition and the avatar background. Section headings upright and solid amber, no trailing periods. Row dots removed (titles flush left). Hover previews are highlight reels (3 to 6 stills per piece, 1.1s each, no captions). Hover delay 0.3s. |
+| v12.04.2026 | Work/Play rows: 0.4s hover intent so scrolling never triggers previews. |
 | v11.29.2026-3 | Work list: nwHacks Brand Identity moved from Play to the Design group. |
 | v11.29.2026-2 | Brands banner: Maybelline New York added with a white SVG logo. |
 | v11.28.2026-3 | Brands banner: Armani removed (entry, link and logo file). |

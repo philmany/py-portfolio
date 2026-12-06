@@ -14,7 +14,7 @@ window.SITE_DATA = {
 
   // The big closing heading on the home page, one string per line. Same syntax as the
   // tagline: {A|B|C} flips through A, B and C like a rolodex.
-  introduction: ["Product Manager", "& {Designer|Founder|Artist|AI Native|Marketer|GTM Lead}."],
+  introduction: ["Product Manager", "& {Designer|Founder|Artist|AI Native|Marketer|GTM Lead}"],
   introductionSpeed: 4000,  // milliseconds per word, slower than the hero
 
   /*
@@ -36,7 +36,7 @@ window.SITE_DATA = {
           tags: ["Monetization", "Content Safety", "LLM"],
           status: "placeholder",
           summary: "Product Manager for Monetization and Ad Content Safety at Microsoft.",
-          preview: { type: "art", colors: ["#2b6cd6", "#5fd3c4"] },
+          preview: { type: "art", colors: ["#2b6cd6", "#17e4ff"] },
         },
         {
           id: "volta", slug: "volta",
@@ -44,7 +44,7 @@ window.SITE_DATA = {
           tags: ["Connected Device", "Hardware"],
           status: "placeholder",
           summary: "Co-founded VOLTA Physiotech, a physiotherapy device startup.",
-          preview: { type: "art", colors: ["#7b5cff", "#ff8f62"] },
+          preview: { type: "art", colors: ["#7b5cff", "#ffaa00"] },
         },
         {
           id: "loreal", slug: "loreal",
@@ -65,7 +65,7 @@ window.SITE_DATA = {
           tags: ["Design System", "iOS", "Figma"],
           status: "complete",
           href: "/work/pretzel",
-          preview: { type: "page", src: "/work/pretzel#preview" },
+          preview: { type: "reel", shots: ["/reels/pretzel-1.webp", "/reels/pretzel-2.webp", "/reels/pretzel-3.webp", "/reels/pretzel-4.webp", "/reels/pretzel-5.webp", "/reels/pretzel-6.webp"] },
         },
         {
           id: "bandit", slug: "bandit-labs",
@@ -74,7 +74,7 @@ window.SITE_DATA = {
           status: "complete",
           href: "/work/bandit-labs.pdf",
           // the case study is the original PDF deck; hover pans across its pages left to right
-          preview: { type: "strip", src: "/previews/bandit-strip.jpg", pages: 29 },
+          preview: { type: "reel", shots: ["/reels/bandit-1.webp", "/reels/bandit-2.webp", "/reels/bandit-3.webp", "/reels/bandit-4.webp", "/reels/bandit-5.webp", "/reels/bandit-6.webp"], fit: "contain" },
         },
         {
           id: "nwhacks", slug: "nwhacks",
@@ -104,7 +104,7 @@ window.SITE_DATA = {
           status: "complete",
           href: "https://pastelprimate.com",
           summary: "A lightweight ecommerce site built with my nuBrut Design System. Hosted on Cloudflare, with Stripe, Resend and Cloudflare CAPTCHA integrations.",
-          preview: { type: "image", src: "previews/pastelprimate.jpg" },
+          preview: { type: "reel", shots: ["/reels/pastelprimate-1.webp", "/reels/pastelprimate-2.webp", "/reels/pastelprimate-3.webp", "/reels/pastelprimate-4.webp", "/reels/pastelprimate-5.webp"] },
         },
         {
           id: "eatyourvegetables",
@@ -113,7 +113,7 @@ window.SITE_DATA = {
           status: "complete",
           href: "https://philmany.github.io/eat-your-vegetables/",
           summary: "A Three.js browser game where players connect directly to each other through PeerJS (WebRTC).",
-          preview: { type: "image", src: "previews/eatyourvegetables.jpg" },
+          preview: { type: "reel", shots: ["/reels/eatyourvegetables-1.webp", "/reels/eatyourvegetables-2.webp", "/reels/eatyourvegetables-3.webp", "/reels/eatyourvegetables-4.webp", "/reels/eatyourvegetables-5.webp"] },
         },
         {
           id: "photography",
@@ -123,7 +123,7 @@ window.SITE_DATA = {
           href: "/photography",
           summary: "Helping people see themselves in a new light.",
           // a live view of the page itself, like Pretzel, so it always matches the latest version
-          preview: { type: "page", src: "/photography#preview" },
+          preview: { type: "reel", shots: ["/reels/photography-1.webp", "/reels/photography-2.webp", "/reels/photography-3.webp", "/reels/photography-4.webp", "/reels/photography-5.webp"] },
         },
       ],
     },

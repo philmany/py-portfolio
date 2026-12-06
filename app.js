@@ -394,7 +394,7 @@
   }
 
   /* ---------- work ---------- */
-  var list = $("#work-list"), num = 0, layers = {}, peekIn = $("#peek-in");
+  var list = $("#work-list"), num = 0, layers = {}, reels = {}, peekIn = $("#peek-in");
 
   // A list of rows (used by Work and Play). Finished items link out and show a
   // preview on hover; unfinished ones expand in place.
@@ -409,7 +409,6 @@
         var tags = el("span", { class: "tags" });
         (it.tags || []).forEach(function (t) { tags.appendChild(el("span", { text: t })); });
         var kids = [
-          el("span", { class: "dot", "aria-hidden": "true" }),
           el("span", { class: "ttl" }, document.createTextNode(it.title),
             it.ai ? el("sup", { class: "ai", text: "Vibe-Coded" }) : null),
           tags,
@@ -453,6 +452,18 @@
           // a very wide image: only fetched once the hover preview can actually show (see loadFrames)
           [0, 1].forEach(function () { var im = el("img", { alt: "", decoding: "async" }); im.dataset.src = pv.src; strip.appendChild(im); });
           layer.appendChild(strip);
+        } else if (pv.type === "reel") {
+          // highlight reel: one still per section of the piece, cross-faded with a slow settle.
+          // No scrolling inside the preview: the visitor scrolls the real thing.
+          var reel = el("div", { class: "reel" + (pv.fit === "contain" ? " contain" : "") }), ticks = el("div", { class: "ticks", "aria-hidden": "true" });
+          pv.shots.forEach(function (src, i) {
+            var sl = el("div", { class: "slide" + (i ? "" : " now") }), im = el("img", { alt: "", decoding: "async" });
+            im.dataset.src = src; sl.appendChild(im); reel.appendChild(sl);
+            ticks.appendChild(el("span", null, el("i")));
+          });
+          reel.appendChild(ticks);
+          layer.appendChild(reel);
+          reels[it.id] = { reel: reel, slides: $$(".slide", reel), ticks: $$(".ticks span", reel), i: 0, t: 0, w: 0 };
         } else if (pv.type === "image") {
           layer.appendChild(el("img", { class: "shot", src: pv.src, alt: "", loading: "lazy" }));
           if (it.summary) layer.appendChild(el("p", { class: "cap", text: it.summary }));
@@ -486,7 +497,7 @@
      only actual mouse movement (not content sliding under a still cursor) arms the timer again.
      Once a preview is open, moving to another row switches instantly until the pointer leaves the list.
      Keyboard focus stays immediate. */
-  var HOVER_DELAY = 400, hovT = 0, pendLink = null, hovLink = null, warm = false, hx = 0, hy = 0;
+  var HOVER_DELAY = 300, hovT = 0, pendLink = null, hovLink = null, warm = false, hx = 0, hy = 0;
   function setHov(link) {
     if (hovLink === link) return;
     if (hovLink) { hovLink.classList.remove("hov"); hovLink.parentNode.classList.remove("hov"); hovLink.closest(".rows").classList.remove("has-hov"); }
@@ -527,14 +538,6 @@
     }
   });
 
-  // each row's dot takes a colour from the lake: teal down to tangerine
-  $$(".work-list").forEach(function (wl) {
-    var dots = $$(".dot", wl), A = [95, 211, 196], B = [255, 138, 61];
-    dots.forEach(function (d, i) {
-      var t = dots.length > 1 ? i / (dots.length - 1) : 0;
-      d.style.setProperty("--c", "rgb(" + A.map(function (v, k) { return Math.round(v + (B[k] - v) * t); }).join(",") + ")");
-    });
-  });
 
   /* "new page" tooltip for every link that leaves the site */
   var tip = el("div", { class: "tip", role: "tooltip", id: "tip", text: "" });
@@ -614,7 +617,7 @@
     if (cur !== id) {
       post(cur, false);
       for (var k in layers) layers[k].classList.toggle("on", k === id);
-      cur = id; post(id, true);
+      stopReel(cur); cur = id; post(id, true); startReel(id);
     }
     setTarget(x, y);
     if (!showing) {
@@ -624,7 +627,30 @@
     if (!praf) praf = requestAnimationFrame(loop);
   }
   function hidePeek() {
-    showing = false; peek.classList.remove("on"); post(cur, false); cur = null;
+    showing = false; peek.classList.remove("on"); post(cur, false); stopReel(cur); cur = null;
+  }
+
+  /* Highlight reels: SLIDE ms per still, cross-faded; the progress ticks fill in step. Loops while open. */
+  var SLIDE = reduce ? 1700 : 1100, FADE = 470;
+  function reelTo(r, n) {
+    var prev = r.slides[r.i];
+    r.i = n;
+    r.slides.forEach(function (s, k) { s.classList.toggle("now", k === n); s.classList.toggle("was", s === prev && k !== n); });
+    r.ticks.forEach(function (t, k) { t.className = k < n ? "done" : k === n ? "now" : ""; });
+    clearTimeout(r.w); r.w = setTimeout(function () { if (prev) prev.classList.remove("was"); }, FADE);
+  }
+  function startReel(id) {
+    var r = id && reels[id]; if (!r) return;
+    clearTimeout(r.t); r.reel.style.setProperty("--slide", SLIDE + "ms");
+    r.reel.classList.remove("live"); void r.reel.offsetWidth;   // restart the first tick's fill
+    reelTo(r, 0);
+    if (window.Motion && window.Motion.paused()) return;       // Pause motion: first still only
+    r.reel.classList.add("live");
+    (function next() { r.t = setTimeout(function () { reelTo(r, (r.i + 1) % r.slides.length); next(); }, SLIDE); })();
+  }
+  function stopReel(id) {
+    var r = id && reels[id]; if (!r) return;
+    clearTimeout(r.t); r.reel.classList.remove("live");
   }
 
 
@@ -728,7 +754,7 @@
         return n ? sum / n / 255 : 0;
       }
       fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, CW, CH);
-      fx.fillStyle = "#ff8a3d"; fx.beginPath();
+      fx.fillStyle = "#ffaa00"; fx.beginPath();
       var cx = CW / 2 - 4, cy = CH / 2;
       for (var y = cy - Math.floor(cy / P) * P; y < CH; y += P) for (var x = cx - Math.floor(cx / P) * P; x < CW; x += P) {
         var a = cov(x, y);

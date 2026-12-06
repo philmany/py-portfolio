@@ -34,20 +34,20 @@
   --line-2: rgba(243, 233, 240, 0.22);    /* chip + card borders (decorative) */
 
   /* ---------- color: accents (only two) ---------- */
-  --accent: #5fd3c4;                      /* teal: focus, dates, places, live states. 10.7:1 */
-  --accent-2: #ff8a3d;                    /* tangerine: CTA, emphasis <em>, progress. 8.2:1 */
-  --accent-2-hover: #ffa05f;
-  --on-accent: var(--bg);                 /* text on either accent. 8.2:1 min */
-  --accent-wash: rgba(95, 211, 196, 0.08);
-  --accent-edge: rgba(95, 211, 196, 0.55);
-  --accent-2-edge: rgba(255, 138, 61, 0.6);
+  --accent: #17e4ff;                      /* electric teal: focus, dates, places, live states. 12.5:1 on --bg */
+  --accent-2: #ffaa00;                    /* amber: CTA, headings, emphasis, progress. 10.1:1 on --bg */
+  --accent-2-hover: #ffbb33;
+  --on-accent: var(--bg);                 /* text on either accent. 12.5:1 min (teal), 10.1:1 (amber) */
+  --accent-wash: rgba(23, 228, 255, 0.08);
+  --accent-edge: rgba(23, 228, 255, 0.55);
+  --accent-2-edge: rgba(255, 170, 0, 0.6);
 
   /* ---------- color: print (riso) ---------- */
-  --ink-teal: #1aa39d;                    /* drum A on dark, blend: screen */
-  --ink-orange: #ff6436;                  /* drum B on dark, offset -2px y */
-  --ink-teal-stock: #0f8a8c;              /* drum A on cream, blend: multiply */
-  --ink-orange-stock: #ff6a4d;
-  --ink-fallback: #1c7076;                /* static halftone before canvas boots */
+  --ink-teal: #13b3c9;                    /* drum A on dark, blend: screen */
+  --ink-orange: #ffaa00;                  /* drum B on dark, offset -2px y */
+  --ink-teal-stock: #0f8a9a;              /* drum A on cream, blend: multiply */
+  --ink-orange-stock: #d48500;
+  --ink-fallback: #156f7d;                /* static halftone before canvas boots */
   --paper: #f4efe8;                       /* snapshot border */
   --tape: rgba(243, 237, 232, 0.5);
 
@@ -149,8 +149,8 @@
   --drop-lake: drop-shadow(0 0 2px rgba(10, 4, 14, 0.95)) drop-shadow(0 0 9px rgba(10, 4, 14, 0.8)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
   --drop-lake-hi: var(--drop-lake) drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
   --feather: 0 0 22px 14px rgba(20, 10, 24, 0.72);   /* dark halo so a pill reads over water */
-  --glow-cta: 0 10px 30px -10px rgba(255, 138, 61, 0.6);
-  --glow-cta-hover: 0 0 0 6px rgba(255, 138, 61, 0.16), 0 14px 34px -10px rgba(255, 138, 61, 0.7);
+  --glow-cta: 0 10px 30px -10px rgba(255, 170, 0, 0.6);
+  --glow-cta-hover: 0 0 0 6px rgba(255, 170, 0, 0.16), 0 14px 34px -10px rgba(255, 170, 0, 0.7);
 
   /* ---------- layers ---------- */
   --z-art: 1;
@@ -198,3 +198,4 @@
     --stagger: 0ms; --delay-hero: 0ms;
   }
 }
+

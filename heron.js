@@ -213,7 +213,7 @@
   }
 
   /* ---------- sampling a silhouette into dots ---------- */
-  var HER = [[112, 160, 168], [236, 244, 240]], FISH = [255, 138, 61];
+  var HER = [[112, 160, 168], [236, 244, 240]], FISH = [255, 170, 0];
   function col(c) { return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")"; }
   function mix(a, b, u) { return [Math.round(a[0] + (b[0] - a[0]) * u), Math.round(a[1] + (b[1] - a[1]) * u), Math.round(a[2] + (b[2] - a[2]) * u)]; }
   function stamp(x0, y0, ang, flipX, sc, alpha) {

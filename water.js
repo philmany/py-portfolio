@@ -504,8 +504,8 @@
     function hash(i) { var x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); }
     function drawRiso(nv) {
       var inks = paper
-        ? { a: "#0f8a8c", b: "#ff6a4d", op: "multiply" }    // Riso Teal + Fluorescent Orange on cream stock
-        : { a: "#1aa39d", b: "#ff6436", op: "screen" };     // the same inks, lifted for the dark page
+        ? { a: "#0f8a9a", b: "#d48500", op: "multiply" }    // teal + gold inks on cream stock
+        : { a: "#13b3c9", b: "#ffaa00", op: "screen" };     // the same inks, lifted for the dark page
       // ink density only depends on the colour bucket: 48 values per drum, not one per dot
       for (var bk = 0; bk < NB; bk++) {
         var tb = bk / (NB - 1);
