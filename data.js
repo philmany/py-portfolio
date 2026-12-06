@@ -44,7 +44,7 @@ window.SITE_DATA = {
           tags: ["Connected Device", "Hardware"],
           status: "placeholder",
           summary: "Co-founded VOLTA Physiotech, a physiotherapy device startup.",
-          preview: { type: "art", colors: ["#7b5cff", "#ffaa00"] },
+          preview: { type: "art", colors: ["#7b5cff", "#ed4040"] },
         },
         {
           id: "loreal", slug: "loreal",

@@ -38,7 +38,7 @@
     fig.insertBefore(el("img", { src: fig.dataset.src, alt: "Philman Yeung" }), fig.firstChild);
   } else {
     var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = 1, mx = -999, my = -999, hits = [], t0 = performance.now(), raf = 0, vis = true;
-    var A = [23, 228, 255], B = [255, 170, 0];
+    var A = [23, 228, 255], B = [237, 64, 64];
     var size = function () {
       var r = fig.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
       W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

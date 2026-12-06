@@ -35,18 +35,18 @@
 
   /* ---------- color: accents (only two) ---------- */
   --accent: #17e4ff;                      /* electric teal: focus, dates, places, live states. 12.5:1 on --bg */
-  --accent-2: #ffaa00;                    /* amber: CTA, headings, emphasis, progress. 10.1:1 on --bg */
-  --accent-2-hover: #ffbb33;
-  --on-accent: var(--bg);                 /* text on either accent. 12.5:1 min (teal), 10.1:1 (amber) */
+  --accent-2: #ed4040;                    /* red: CTA, headings, emphasis, progress. 5.0:1 on --bg */
+  --accent-2-hover: #f25a5a;
+  --on-accent: var(--bg);                 /* text on either accent. 12.5:1 min (teal), 5.0:1 (red) */
   --accent-wash: rgba(23, 228, 255, 0.08);
   --accent-edge: rgba(23, 228, 255, 0.55);
-  --accent-2-edge: rgba(255, 170, 0, 0.6);
+  --accent-2-edge: rgba(237, 64, 64, 0.6);
 
   /* ---------- color: print (riso) ---------- */
   --ink-teal: #13b3c9;                    /* drum A on dark, blend: screen */
-  --ink-orange: #ffaa00;                  /* drum B on dark, offset -2px y */
+  --ink-orange: #ed4040;                  /* drum B on dark, offset -2px y */
   --ink-teal-stock: #0f8a9a;              /* drum A on cream, blend: multiply */
-  --ink-orange-stock: #d48500;
+  --ink-orange-stock: #c42f2f;
   --ink-fallback: #156f7d;                /* static halftone before canvas boots */
   --paper: #f4efe8;                       /* snapshot border */
   --tape: rgba(243, 237, 232, 0.5);
@@ -149,8 +149,8 @@
   --drop-lake: drop-shadow(0 0 2px rgba(10, 4, 14, 0.95)) drop-shadow(0 0 9px rgba(10, 4, 14, 0.8)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
   --drop-lake-hi: var(--drop-lake) drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
   --feather: 0 0 22px 14px rgba(20, 10, 24, 0.72);   /* dark halo so a pill reads over water */
-  --glow-cta: 0 10px 30px -10px rgba(255, 170, 0, 0.6);
-  --glow-cta-hover: 0 0 0 6px rgba(255, 170, 0, 0.16), 0 14px 34px -10px rgba(255, 170, 0, 0.7);
+  --glow-cta: 0 10px 30px -10px rgba(237, 64, 64, 0.6);
+  --glow-cta-hover: 0 0 0 6px rgba(237, 64, 64, 0.16), 0 14px 34px -10px rgba(237, 64, 64, 0.7);
 
   /* ---------- layers ---------- */
   --z-art: 1;

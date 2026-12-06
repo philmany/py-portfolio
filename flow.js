@@ -19,7 +19,7 @@
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
-  var TAU = Math.PI * 2, BG = "#140a18", INK_A = "#13b3c9", INK_B = "#ffaa00";
+  var TAU = Math.PI * 2, BG = "#140a18", INK_A = "#13b3c9", INK_B = "#ed4040";
 
   var css = document.createElement("style");
   css.textContent =

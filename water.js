@@ -383,7 +383,7 @@
         lx[k] = xs[i] + Math.max(-pch * 0.5, Math.min(pch * 0.5, (gx + w.dxs * 0.6) * pch));
         ly[k] = py0 - (w.hs * 0.9 + h * 1.4) * lift * s;
       }
-      lctx.fillStyle = LIT;
+      lctx.fillStyle = window.RF ? "#140a18" : LIT;
       for (b = 0; b < LB; b++) {
         var L = lBuck[b]; if (!L.length) continue;
         lctx.globalAlpha = (b + 0.5) / LB;
@@ -503,9 +503,9 @@
     // with halftone dots, slightly out of register, with ink grain and mottling.
     function hash(i) { var x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); }
     function drawRiso(nv) {
-      var inks = paper
-        ? { a: "#0f8a9a", b: "#d48500", op: "multiply" }    // teal + gold inks on cream stock
-        : { a: "#13b3c9", b: "#ffaa00", op: "screen" };     // the same inks, lifted for the dark page
+      var inks = window.RF ? { a: "#140a18", b: "#7a1c34", op: "source-over" } : paper
+        ? { a: "#0f8a9a", b: "#c42f2f", op: "multiply" }    // teal + gold inks on cream stock
+        : { a: "#13b3c9", b: "#ed4040", op: "screen" };     // the same inks, lifted for the dark page
       // ink density only depends on the colour bucket: 48 values per drum, not one per dot
       for (var bk = 0; bk < NB; bk++) {
         var tb = bk / (NB - 1);
@@ -539,7 +539,7 @@
           g.globalCompositeOperation = "destination-out";
           g.globalAlpha = 0.66;
           g.fillStyle = cutPat; g.fillRect(0, 0, W, H);
-          if (!paper) {
+          if (!paper && !window.RF) {
             g.globalCompositeOperation = "source-atop";
             g.globalAlpha = 0.3;
             g.fillStyle = threadPat; g.fillRect(0, 0, W, H);

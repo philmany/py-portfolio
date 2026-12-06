@@ -754,7 +754,7 @@
         return n ? sum / n / 255 : 0;
       }
       fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, CW, CH);
-      fx.fillStyle = "#ffaa00"; fx.beginPath();
+      fx.fillStyle = "#ed4040"; fx.beginPath();
       var cx = CW / 2 - 4, cy = CH / 2;
       for (var y = cy - Math.floor(cy / P) * P; y < CH; y += P) for (var x = cx - Math.floor(cx / P) * P; x < CW; x += P) {
         var a = cov(x, y);
