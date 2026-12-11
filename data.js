@@ -99,7 +99,7 @@ window.SITE_DATA = {
       items: [
         {
           id: "pastelprimate",
-          title: "Pastel Primate", ai: true,
+          title: "Pastel Primate",
           tags: ["Art", "Ecommerce"],
           status: "complete",
           href: "https://pastelprimate.com",
@@ -108,7 +108,7 @@ window.SITE_DATA = {
         },
         {
           id: "eatyourvegetables",
-          title: "Eat Your Veggies", ai: true,
+          title: "Eat Your Veggies",
           tags: ["Game", "Three.js", "WebRTC"],
           status: "complete",
           href: "https://philmany.github.io/eat-your-vegetables/",

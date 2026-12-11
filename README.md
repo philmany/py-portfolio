@@ -64,6 +64,7 @@ Each deploy is tagged `vMM.DD.YYYY` (a second deploy the same day adds `-2`, `-3
 
 | Version | Changes |
 | --- | --- |
+| v12.11.2026 | Removed the "Vibe-Coded" tag from Pastel Primate and Eat Your Veggies (dropped `ai: true` in `data.js`; the tag code in `app.js` stays and shows again if the flag is set). |
 | v12.05.2026-2 | Accent: red `#ed4040` replaces amber (teal stays), including the water, fish, favicon, touch icon and avatar background. Easter egg `egg.js` (Red Flood): on the home page, scrolled to the top, 3 quick clicks on the header logo swap in `flood-tokens.css` + `flood-styles.css` (red page, aubergine ink). 3 more clicks or a reload exits; never saved; needs a mouse or trackpad and 900px width. `flood-styles.css` is a recoloured copy of `styles.css`, so mirror style changes there. |
 | v12.05.2026 | Accents: electric teal `#17e4ff` and amber `#ffaa00` (was `#5fd3c4` / `#ff8a3d`), carried into the riso water, fish, favicon, page transition and the avatar background. Section headings upright and solid amber, no trailing periods. Row dots removed (titles flush left). Hover previews are highlight reels (3 to 6 stills per piece, 1.1s each, no captions). Hover delay 0.3s. |
 | v12.04.2026 | Work/Play rows: 0.4s hover intent so scrolling never triggers previews. |
